@@ -1,0 +1,63 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --all-targets
+
+  deb:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo install cargo-deb
+      - run: cargo deb
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deb-package
+          path: target/debian/*.deb
+
+  # Built inside a Rocky Linux 9 container (not ubuntu-latest) so the
+  # binary links against the glibc baseline RHEL9/RHEL10-family systems
+  # actually have — a binary built on Ubuntu's newer glibc will not run
+  # there (verified during development: GLIBC_2.39 not found on Rocky 9,
+  # whose baseline is glibc 2.34).
+  rpm:
+    needs: test
+    runs-on: ubuntu-latest
+    container: rockylinux:9
+    steps:
+      - name: Install build tools
+        run: dnf install -y gcc
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo install cargo-generate-rpm
+      - run: cargo build --release
+      - run: cargo generate-rpm
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rpm-package
+          path: target/generate-rpm/*.rpm
+
+  release:
+    needs: [deb, rpm]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*

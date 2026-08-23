@@ -1,0 +1,166 @@
+------< Global definitions >------
+ Network namespace = (default)
+ Network namespace ipvs = (main namespace)
+ Router ID = 6d4d06aca689
+ Default smtp_alert = unset
+ Default smtp_alert_vrrp = unset
+ Default smtp_alert_checker = unset
+ Checkers log all failures = false
+ No test config before reload
+ Dynamic interfaces = false
+ Default interface = eth0
+ Disable local IGMP = no
+ Use VRRPv2 checksum for VRRPv3 IPv4 = no
+ LVS flush = false
+ LVS flush on stop = disabled
+ FIFO write vrrp states on reload = false
+ VRRP notify priority changes = false
+ VRRP IPv4 mcast group = 224.0.0.18
+ VRRP IPv6 mcast group = ff02::12
+ Gratuitous ARP delay = 5
+ Gratuitous ARP repeat = 5
+ Gratuitous ARP refresh timer = 0
+ Gratuitous ARP refresh repeat = 1
+ Gratuitous ARP lower priority delay = 5
+ Gratuitous ARP lower priority repeat = 5
+ Num adverts before down = 3
+ Gratuitous ARP for each secondary VMAC = 0s
+ Send advert after receive lower priority advert = true
+ Send advert after receive higher priority advert = false
+ Gratuitous ARP interval = 0.000000
+ Gratuitous NA interval = 0.000000
+ VRRP default protocol version = 2
+ nftables without counters
+ libnftnl version 1.2.6
+ VRRP check unicast_src = false
+ VRRP skip check advert addresses = false
+ VRRP strict mode = false
+ Max auto priority = 0
+ Min auto priority delay = 1000000 usecs
+ VRRP process priority = 0
+ VRRP don't swap = false
+ VRRP realtime priority = 0
+ VRRP realtime limit = 10000
+ Checker process priority = 0
+ Checker don't swap = false
+ Checker realtime priority = 0
+ Checker realtime limit = 10000
+ BFD process priority = 0
+ BFD don't swap = false
+ BFD realtime priority = 0
+ BFD realtime limit = 10000
+ SNMP vrrp disabled
+ SNMP checker disabled
+ SNMP RFCv2 disabled
+ SNMP RFCv3 disabled
+ SNMP traps disabled
+ SNMP socket = default (unix:/var/agentx/master)
+ DBus disabled
+ DBus service name = 
+ Script security disabled
+ Default script uid:gid 0:0
+ vrrp_netlink_cmd_rcv_bufs = 0
+ vrrp_netlink_cmd_rcv_bufs_force = 0
+ vrrp_netlink_monitor_rcv_bufs = 0
+ vrrp_netlink_monitor_rcv_bufs_force = 0
+ process_monitor_rcv_bufs = 0
+ process_monitor_rcv_bufs_force = 0
+ lvs_netlink_cmd_rcv_bufs = 0
+ lvs_netlink_cmd_rcv_bufs_force = 0
+ lvs_netlink_monitor_rcv_bufs = 0
+ lvs_netlink_monitor_rcv_bufs_force = 0
+ rs_init_notifies = 0
+ no_checker_emails = 0
+ rx_bufs_multiples = 3
+ umask = 0177
+ json_version 1
+------< VRRP Topology >------
+ VRRP Instance = VI_1
+   VRRP Version = 2
+   State = BACKUP
+   Master router = 172.19.0.2
+   Master priority = 150
+   Flags: none
+   Wantstate = BACKUP
+   Number of config faults = 0
+   Number of interface and track script faults = 0
+   Number of track scripts init = 0
+   Last transition = 1787493397.131052 (Sun Aug 23 13:56:37.131052 2026)
+   Read timeout = 1787493410.148424 (Sun Aug 23 13:56:50.148424 2026)
+   Master down timer = 3648437 usecs
+   Interface = eth0
+   Using src_ip = 172.19.0.3
+   Multicast address 224.0.0.18
+   Gratuitous ARP delay = 5
+   Gratuitous ARP repeat = 5
+   Gratuitous ARP refresh = 0
+   Gratuitous ARP refresh repeat = 1
+   Gratuitous ARP lower priority delay = 5
+   Gratuitous ARP lower priority repeat = 5
+   Down timer adverts = 3
+   Send advert after receive lower priority advert = true
+   Send advert after receive higher priority advert = false
+   Virtual Router ID = 51
+   Priority = 90
+   Effective priority = 90
+   Total priority = 90
+   Advert interval = 1 sec
+   Last advert sent = 0.000000
+   Accept = enabled
+   Preempt = enabled
+   Promote_secondaries = disabled
+   Authentication type = none
+   Virtual IP (1):
+     192.168.99.100/24 dev eth0 scope global
+   fd_in 12, fd_out 13
+   Using smtp notification = no
+   Notify deleted = Fault
+   Notify priority changes = false
+------< VRRP Sockpool >------
+ fd_in 12 fd_out = 13
+   Interface = eth0
+   Family = IPv4
+   Protocol = VRRP
+   Type = Multicast
+   Rx buf size = 0
+   VRRP instances
+     VI_1 vrid 51
+------< Interfaces >------
+ Name = lo
+   index = 1
+   IPv4 address = 127.0.0.1
+   IPv6 address = (none)
+   State = UP, RUNNING, no broadcast, loopback, no multicast
+   Seen up = 1
+   Delayed state change running = false
+   Up debounce timer = 0us
+   Down debounce timer = 0us
+   MTU = 65536
+   HW Type = LOOPBACK
+   NIC netlink status update
+   Reset ARP config counter 0
+   Original arp_ignore 0
+   Original arp_filter 0
+   Original promote_secondaries 1
+   Reset promote_secondaries counter 0
+ Name = eth0
+   index = 2
+   IPv4 address = 172.19.0.3
+   IPv6 address = (none)
+   MAC = 6e:a3:94:b6:f2:51
+   MAC broadcast = ff:ff:ff:ff:ff:ff
+   State = UP, RUNNING
+   Seen up = 1
+   Delayed state change running = false
+   Up debounce timer = 0us
+   Down debounce timer = 0us
+   MTU = 1500
+   HW Type = ETHERNET
+   NIC netlink status update
+   Reset ARP config counter 0
+   Original arp_ignore 0
+   Original arp_filter 0
+   Original promote_secondaries 1
+   Reset promote_secondaries counter 0
+   Tracking VRRP instances :
+     VI_1, weight 0

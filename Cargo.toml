@@ -1,0 +1,48 @@
+[package]
+name = "keepalive-status"
+version = "0.1.0"
+edition = "2021"
+description = "Show keepalived VRRP status and config, like `show vrrp` on network gear"
+license = "MIT"
+authors = ["Dimitrije Petrovic"]
+repository = "https://github.com/dimitrijepetrovic/keepalive-status"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+libc = "0.2"
+comfy-table = "7"
+ratatui = "0.29"
+crossterm = "0.28"
+time = { version = "0.3", features = ["formatting", "macros"] }
+glob = "0.3"
+dns-lookup = "2"
+
+[dev-dependencies]
+pretty_assertions = "1"
+tempfile = "3"
+
+[profile.release]
+lto = true
+strip = true
+
+[package.metadata.deb]
+section = "net"
+priority = "optional"
+depends = "$auto"
+extended-description = """\
+keepalive-status shows the live and configured state of keepalived VRRP \
+instances (state, priority, VIPs, sync groups) from the command line, \
+similar to `show vrrp`/HSRP status on network gear."""
+assets = [
+    ["target/release/keepalive-status", "usr/bin/", "755"],
+    ["README.md", "usr/share/doc/keepalive-status/README.md", "644"],
+]
+
+[package.metadata.generate-rpm]
+assets = [
+    { source = "target/release/keepalive-status", dest = "/usr/bin/keepalive-status", mode = "755" },
+    { source = "README.md", dest = "/usr/share/doc/keepalive-status/README.md", mode = "644" },
+]
